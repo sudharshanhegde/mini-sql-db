@@ -1,0 +1,12 @@
+CREATE TABLE employees (name:TEXT,age:INT,department:TEXT)
+INSERT INTO employees VALUES (Alice,30,Engineering)
+INSERT INTO employees VALUES (Bob,25,Marketing)
+INSERT INTO employees VALUES (Charlie,35,Engineering)
+INSERT INTO employees VALUES (Diana,28,Sales)
+INSERT INTO employees VALUES (Eve,32,Engineering)
+SELECT * FROM employees
+SELECT * FROM employees WHERE department = Engineering
+BUILD INDEX employees department
+SELECT * FROM employees WHERE department = Engineering
+SELECT * FROM employees WHERE name = Alice
+exit

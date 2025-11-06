@@ -1,0 +1,14 @@
+# mini-sql-db Configuration File
+# Generated automatically - feel free to edit
+
+# Path to database files (tables)
+dataPath=data/
+
+# Path to log files
+logPath=logs/
+
+# Auto-save after each operation (true/false)
+autoSave=true
+
+# Enable command logging (true/false)
+enableLogging=true

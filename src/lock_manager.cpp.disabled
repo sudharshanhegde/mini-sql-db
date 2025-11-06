@@ -1,0 +1,204 @@
+// 💡 LockManager Implementation for mini-sql-db v0.8
+// Thread-safe table-level locking with deadlock prevention
+
+#include "../include/lock_manager.hpp"
+#include <iostream>
+
+// Timeout for lock acquisition (prevents deadlocks)
+constexpr std::chrono::milliseconds LOCK_TIMEOUT(5000); // 5 seconds
+
+bool LockManager::sharedLock(const std::string &table)
+{
+    std::unique_lock<std::mutex> lk(globalMutex);
+    auto threadId = std::this_thread::get_id();
+
+    // Check if current thread already owns this shared lock
+    if (locks[table].sharedOwners.count(threadId))
+    {
+        // Already have shared lock, no need to wait
+        std::cout << "🔓 Thread already holds shared lock on '" << table << "'" << std::endl;
+        return true;
+    }
+
+    // Check if current thread owns exclusive lock (upgrade not supported)
+    if (locks[table].exclusive && locks[table].exclusiveOwner == threadId)
+    {
+        std::cout << "⚠️  Thread already holds exclusive lock on '" << table << "' (cannot downgrade)" << std::endl;
+        return true; // Allow, since we already have stronger lock
+    }
+
+    // Wait until no exclusive lock (or we own it)
+    lockWaits++;
+    bool acquired = cv.wait_for(lk, LOCK_TIMEOUT, [&]
+                                { return !locks[table].exclusive ||
+                                         locks[table].exclusiveOwner == threadId; });
+
+    if (!acquired)
+    {
+        std::cerr << "❌ Timeout acquiring shared lock on '" << table << "'" << std::endl;
+        return false;
+    }
+
+    // Acquire shared lock
+    locks[table].sharedCount++;
+    locks[table].sharedOwners.insert(threadId);
+    totalSharedLocks++;
+
+    std::cout << "🔓 Shared lock acquired on table: '" << table
+              << "' (total: " << locks[table].sharedCount << ")" << std::endl;
+    return true;
+}
+
+bool LockManager::exclusiveLock(const std::string &table)
+{
+    std::unique_lock<std::mutex> lk(globalMutex);
+    auto threadId = std::this_thread::get_id();
+
+    // Check if current thread already owns exclusive lock
+    if (locks[table].exclusive && locks[table].exclusiveOwner == threadId)
+    {
+        std::cout << "🔐 Thread already holds exclusive lock on '" << table << "'" << std::endl;
+        return true;
+    }
+
+    // Wait until no locks at all (or we own the exclusive lock)
+    lockWaits++;
+    bool acquired = cv.wait_for(lk, LOCK_TIMEOUT, [&]
+                                {
+        // Can acquire if no locks, or if we're the only shared lock holder
+        bool noLocks = (locks[table].sharedCount == 0 && !locks[table].exclusive);
+        bool onlyUs = (locks[table].sharedCount == 1 && 
+                      locks[table].sharedOwners.count(threadId) &&
+                      !locks[table].exclusive);
+        return noLocks || onlyUs || 
+               (locks[table].exclusive && locks[table].exclusiveOwner == threadId); });
+
+    if (!acquired)
+    {
+        std::cerr << "❌ Timeout acquiring exclusive lock on '" << table << "'" << std::endl;
+        return false;
+    }
+
+    // If we held a shared lock, release it first (upgrade)
+    if (locks[table].sharedOwners.count(threadId))
+    {
+        locks[table].sharedOwners.erase(threadId);
+        locks[table].sharedCount--;
+        std::cout << "⬆️  Upgrading shared lock to exclusive on '" << table << "'" << std::endl;
+    }
+
+    // Acquire exclusive lock
+    locks[table].exclusive = true;
+    locks[table].exclusiveOwner = threadId;
+    totalExclusiveLocks++;
+
+    std::cout << "🔐 Exclusive lock acquired on table: '" << table << "'" << std::endl;
+    return true;
+}
+
+void LockManager::unlockAll()
+{
+    std::unique_lock<std::mutex> lk(globalMutex);
+    auto threadId = std::this_thread::get_id();
+
+    int releasedShared = 0;
+    int releasedExclusive = 0;
+
+    // Release all locks owned by this thread
+    for (auto &[table, info] : locks)
+    {
+        // Release shared locks
+        if (info.sharedOwners.count(threadId))
+        {
+            info.sharedOwners.erase(threadId);
+            info.sharedCount--;
+            releasedShared++;
+            std::cout << "🔓 Released shared lock on '" << table << "'" << std::endl;
+        }
+
+        // Release exclusive locks
+        if (info.exclusive && info.exclusiveOwner == threadId)
+        {
+            info.exclusive = false;
+            releasedExclusive++;
+            std::cout << "🔓 Released exclusive lock on '" << table << "'" << std::endl;
+        }
+    }
+
+    // Notify waiting threads
+    if (releasedShared > 0 || releasedExclusive > 0)
+    {
+        cv.notify_all();
+        std::cout << "✅ Released " << releasedShared << " shared, "
+                  << releasedExclusive << " exclusive locks" << std::endl;
+    }
+}
+
+bool LockManager::hasLocks() const
+{
+    std::unique_lock<std::mutex> lk(globalMutex);
+    auto threadId = std::this_thread::get_id();
+
+    for (const auto &[table, info] : locks)
+    {
+        if (info.sharedOwners.count(threadId))
+            return true;
+        if (info.exclusive && info.exclusiveOwner == threadId)
+            return true;
+    }
+    return false;
+}
+
+int LockManager::getSharedLockCount(const std::string &table) const
+{
+    std::unique_lock<std::mutex> lk(globalMutex);
+    auto it = locks.find(table);
+    if (it == locks.end())
+        return 0;
+    return it->second.sharedCount;
+}
+
+bool LockManager::hasExclusiveLock(const std::string &table) const
+{
+    std::unique_lock<std::mutex> lk(globalMutex);
+    auto it = locks.find(table);
+    if (it == locks.end())
+        return false;
+    return it->second.exclusive;
+}
+
+void LockManager::printStats() const
+{
+    std::unique_lock<std::mutex> lk(globalMutex);
+    std::cout << "\n📊 Lock Manager Statistics:" << std::endl;
+    std::cout << "  Total Shared Locks: " << totalSharedLocks << std::endl;
+    std::cout << "  Total Exclusive Locks: " << totalExclusiveLocks << std::endl;
+    std::cout << "  Lock Waits: " << lockWaits << std::endl;
+    std::cout << "  Active Locks: " << locks.size() << std::endl;
+
+    if (!locks.empty())
+    {
+        std::cout << "\n  Current Locks:" << std::endl;
+        for (const auto &[table, info] : locks)
+        {
+            if (info.sharedCount > 0 || info.exclusive)
+            {
+                std::cout << "    - " << table << ": ";
+                if (info.exclusive)
+                    std::cout << "EXCLUSIVE";
+                else
+                    std::cout << "SHARED(" << info.sharedCount << ")";
+                std::cout << std::endl;
+            }
+        }
+    }
+}
+
+void LockManager::resetStats()
+{
+    std::unique_lock<std::mutex> lk(globalMutex);
+    totalSharedLocks = 0;
+    totalExclusiveLocks = 0;
+    lockWaits = 0;
+    std::cout << "🔄 Lock statistics reset" << std::endl;
+}

@@ -1,0 +1,51 @@
+# Build artifacts
+/build/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/build/*.exe
+*.exe
+*.dll
+*.lib
+*.obj
+*.o
+*.pdb
+
+# CMake generated files
+/build/
+/Makefile
+
+# Visual Studio
+.vs/
+*.vcxproj.user
+*.suo
+*.user
+
+# VS Code
+.vscode/
+
+# Logs and runtime files
+/logs/
+*.log
+
+# Database files and generated indexes
+/data/
+*.tbl
+*.idx
+.transaction_temp/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*.orig
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Misc
+*.stackdump
+
+# Markdown documentation
+*.md

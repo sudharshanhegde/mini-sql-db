@@ -1,0 +1,64 @@
+#include "../include/storage.hpp"
+#include <fstream>
+#include <sstream>
+#include <filesystem>
+#include <iostream>
+
+StorageManager::StorageManager() {
+    if (!std::filesystem::exists("data")) {
+        std::filesystem::create_directory("data");
+    }
+}
+
+bool StorageManager::createTable(const SQLCommand& cmd) {
+    std::string metaFile = "data/" + cmd.tableName + ".meta";
+    std::ofstream out(metaFile);
+    if (!out.is_open()) return false;
+
+    for (size_t i = 0; i < cmd.columns.size(); ++i) {
+        out << cmd.columns[i];
+        if (i != cmd.columns.size() - 1) out << ",";
+    }
+    out << std::endl;
+    out.close();
+
+    std::string dataFile = "data/" + cmd.tableName + ".data";
+    std::ofstream dataOut(dataFile, std::ios::app);
+    dataOut.close();
+
+    return true;
+}
+
+bool StorageManager::insertRow(const SQLCommand& cmd) {
+    std::string dataFile = "data/" + cmd.tableName + ".data";
+    std::ofstream out(dataFile, std::ios::app);
+    if (!out.is_open()) return false;
+
+    for (size_t i = 0; i < cmd.values.size(); ++i) {
+        out << cmd.values[i];
+        if (i != cmd.values.size() - 1) out << ",";
+    }
+    out << std::endl;
+    out.close();
+    return true;
+}
+
+std::vector<std::vector<std::string>> StorageManager::readAllRows(const std::string& tableName) {
+    std::vector<std::vector<std::string>> rows;
+    std::string dataFile = "data/" + tableName + ".data";
+    std::ifstream in(dataFile);
+    if (!in.is_open()) return rows;
+
+    std::string line;
+    while (getline(in, line)) {
+        std::vector<std::string> row;
+        std::stringstream ss(line);
+        std::string value;
+        while (getline(ss, value, ',')) {
+            row.push_back(value);
+        }
+        rows.push_back(row);
+    }
+    in.close();
+    return rows;
+}
