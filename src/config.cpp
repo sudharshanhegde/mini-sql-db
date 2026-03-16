@@ -30,7 +30,7 @@ void Config::load()
     if (!file.is_open())
     {
         // No config file exists, use defaults
-        std::cout << "⚠️  No config.txt found, using default settings." << std::endl;
+        std::cout << "No config.txt found, using default settings." << std::endl;
         save(); // Create config file with defaults
         return;
     }
@@ -71,7 +71,7 @@ void Config::load()
     }
 
     file.close();
-    std::cout << "✅ Configuration loaded from config.txt" << std::endl;
+    std::cout << "Configuration loaded from config.txt" << std::endl;
 }
 
 void Config::save() const
@@ -79,7 +79,7 @@ void Config::save() const
     std::ofstream file("config.txt");
     if (!file.is_open())
     {
-        std::cerr << "❌ Error: Could not create config.txt" << std::endl;
+        std::cerr << "Error: Could not create config.txt" << std::endl;
         return;
     }
 
@@ -99,7 +99,7 @@ void Config::save() const
     file << "enableLogging=" << (enableLogging ? "true" : "false") << std::endl;
 
     file.close();
-    std::cout << "✅ Configuration saved to config.txt" << std::endl;
+    std::cout << "Configuration saved to config.txt" << std::endl;
 }
 
 void Config::print() const

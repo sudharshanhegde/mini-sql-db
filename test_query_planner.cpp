@@ -47,7 +47,7 @@ int main()
     storage.insertRow("products", {"3", "Desk", "299.99", "Furniture"});
     storage.insertRow("products", {"4", "Chair", "149.99", "Furniture"});
     storage.insertRow("products", {"5", "Monitor", "350.00", "Electronics"});
-    std::cout << "✅ Created table with 5 rows" << std::endl;
+    std::cout << " Created table with 5 rows" << std::endl;
     std::cout << std::endl;
 
     // ========================================
@@ -60,7 +60,7 @@ int main()
     std::string plan1 = planner.planExecution("products", "id = 3");
     std::cout << "  Plan: " << plan1 << std::endl;
     std::cout << "  Expected: FULLSCAN" << std::endl;
-    std::cout << "  Result: " << (plan1 == "FULLSCAN" ? "✅ PASS" : "❌ FAIL") << std::endl;
+    std::cout << "  Result: " << (plan1 == "FULLSCAN" ? " PASS" : "❌ FAIL") << std::endl;
     std::cout << std::endl;
 
     std::cout << "Test 2: Estimate query on 'id' (no index)" << std::endl;
@@ -72,7 +72,7 @@ int main()
     std::string plan2 = planner.planExecution("products", "name = Laptop");
     std::cout << "  Plan: " << plan2 << std::endl;
     std::cout << "  Expected: FULLSCAN" << std::endl;
-    std::cout << "  Result: " << (plan2 == "FULLSCAN" ? "✅ PASS" : "❌ FAIL") << std::endl;
+    std::cout << "  Result: " << (plan2 == "FULLSCAN" ? " PASS" : "❌ FAIL") << std::endl;
     std::cout << std::endl;
 
     // ========================================
@@ -99,7 +99,7 @@ int main()
     std::string plan3 = planner.planExecution("products", "id = 3");
     std::cout << "  Plan: " << plan3 << std::endl;
     std::cout << "  Expected: INDEX" << std::endl;
-    std::cout << "  Result: " << (plan3 == "INDEX" ? "✅ PASS" : "❌ FAIL") << std::endl;
+    std::cout << "  Result: " << (plan3 == "INDEX" ? " PASS" : "❌ FAIL") << std::endl;
     std::cout << std::endl;
 
     std::cout << "Test 5: Estimate query on 'id' (with index)" << std::endl;
@@ -111,7 +111,7 @@ int main()
     std::string plan4 = planner.planExecution("products", "category = Electronics");
     std::cout << "  Plan: " << plan4 << std::endl;
     std::cout << "  Expected: INDEX" << std::endl;
-    std::cout << "  Result: " << (plan4 == "INDEX" ? "✅ PASS" : "❌ FAIL") << std::endl;
+    std::cout << "  Result: " << (plan4 == "INDEX" ? " PASS" : "❌ FAIL") << std::endl;
     std::cout << std::endl;
 
     std::cout << "Test 7: Estimate query on 'category' (with index)" << std::endl;
@@ -129,14 +129,14 @@ int main()
     std::string plan5 = planner.planExecution("products", "name = Mouse");
     std::cout << "  Plan: " << plan5 << std::endl;
     std::cout << "  Expected: FULLSCAN" << std::endl;
-    std::cout << "  Result: " << (plan5 == "FULLSCAN" ? "✅ PASS" : "❌ FAIL") << std::endl;
+    std::cout << "  Result: " << (plan5 == "FULLSCAN" ? " PASS" : "❌ FAIL") << std::endl;
     std::cout << std::endl;
 
     std::cout << "Test 9: Plan query on 'price' (no index)" << std::endl;
     std::string plan6 = planner.planExecution("products", "price = 999.99");
     std::cout << "  Plan: " << plan6 << std::endl;
     std::cout << "  Expected: FULLSCAN" << std::endl;
-    std::cout << "  Result: " << (plan6 == "FULLSCAN" ? "✅ PASS" : "❌ FAIL") << std::endl;
+    std::cout << "  Result: " << (plan6 == "FULLSCAN" ? " PASS" : "❌ FAIL") << std::endl;
     std::cout << std::endl;
 
     // ========================================
@@ -170,7 +170,7 @@ int main()
     {
         storage.insertRow("large_table", {std::to_string(i), "value" + std::to_string(i)});
     }
-    std::cout << "✅ Created table with 1000 rows" << std::endl;
+    std::cout << " Created table with 1000 rows" << std::endl;
     std::cout << std::endl;
 
     std::cout << "Test 10: Estimate WITHOUT index (large table)" << std::endl;
@@ -202,21 +202,21 @@ int main()
     std::string plan7 = planner.planExecution("products", "id 3");
     std::cout << "  Plan: " << plan7 << std::endl;
     std::cout << "  Expected: FULLSCAN (fallback)" << std::endl;
-    std::cout << "  Result: " << (plan7 == "FULLSCAN" ? "✅ PASS" : "❌ FAIL") << std::endl;
+    std::cout << "  Result: " << (plan7 == "FULLSCAN" ? " PASS" : "❌ FAIL") << std::endl;
     std::cout << std::endl;
 
     std::cout << "Test 13: Empty condition" << std::endl;
     std::string plan8 = planner.planExecution("products", "");
     std::cout << "  Plan: " << plan8 << std::endl;
     std::cout << "  Expected: FULLSCAN (fallback)" << std::endl;
-    std::cout << "  Result: " << (plan8 == "FULLSCAN" ? "✅ PASS" : "❌ FAIL") << std::endl;
+    std::cout << "  Result: " << (plan8 == "FULLSCAN" ? " PASS" : "❌ FAIL") << std::endl;
     std::cout << std::endl;
 
     std::cout << "Test 14: Non-existent table" << std::endl;
     auto est4 = planner.estimate("nonexistent", "id = 1");
     std::cout << "  Total Rows: " << est4.totalTableRows << std::endl;
     std::cout << "  Expected: 0 rows" << std::endl;
-    std::cout << "  Result: " << (est4.totalTableRows == 0 ? "✅ PASS" : "❌ FAIL") << std::endl;
+    std::cout << "  Result: " << (est4.totalTableRows == 0 ? " PASS" : "❌ FAIL") << std::endl;
     std::cout << std::endl;
 
     // ========================================
@@ -224,7 +224,7 @@ int main()
     // ========================================
     std::cout << "=== Test Summary ===" << std::endl;
     printSeparator();
-    std::cout << "✅ All tests completed!" << std::endl;
+    std::cout << " All tests completed!" << std::endl;
     std::cout << std::endl;
     std::cout << "Key Findings:" << std::endl;
     std::cout << "  • QueryPlanner correctly detects index availability" << std::endl;

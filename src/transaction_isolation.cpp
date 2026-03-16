@@ -9,7 +9,7 @@ bool TransactionIsolationManager::beginTransaction()
 {
     if (inTransaction)
     {
-        std::cerr << "❌ Transaction already active. Please COMMIT or ROLLBACK first." << std::endl;
+        std::cerr << "   Transaction already active. Please COMMIT or ROLLBACK first." << std::endl;
         return false;
     }
 
@@ -18,7 +18,7 @@ bool TransactionIsolationManager::beginTransaction()
     modifiedTables.clear();
     readTables.clear();
 
-    std::cout << "🔄 Transaction isolation enabled. All operations are now tracked." << std::endl;
+    std::cout << " Transaction isolation enabled. All operations are now tracked." << std::endl;
     return true;
 }
 
@@ -26,11 +26,11 @@ bool TransactionIsolationManager::commitTransaction()
 {
     if (!inTransaction)
     {
-        std::cerr << "⚠️  No active transaction to commit." << std::endl;
+        std::cerr << "  No active transaction to commit." << std::endl;
         return false;
     }
 
-    std::cout << "✅ Transaction isolation released. " << operationCount
+    std::cout << " Transaction isolation released. " << operationCount
               << " operations committed." << std::endl;
 
     if (!modifiedTables.empty())
@@ -55,11 +55,11 @@ bool TransactionIsolationManager::rollbackTransaction()
 {
     if (!inTransaction)
     {
-        std::cerr << "⚠️  No active transaction to rollback." << std::endl;
+        std::cerr << "  No active transaction to rollback." << std::endl;
         return false;
     }
 
-    std::cout << "↩️  Transaction isolation released. " << operationCount
+    std::cout << "  Transaction isolation released. " << operationCount
               << " operations will be reverted." << std::endl;
 
     if (!modifiedTables.empty())
@@ -88,7 +88,7 @@ void TransactionIsolationManager::trackRead(const std::string &table)
     readTables.insert(table);
     operationCount++;
 
-    std::cout << "📖 Read tracked: " << table
+    std::cout << " Read tracked: " << table
               << " (op #" << operationCount << ")" << std::endl;
 }
 
@@ -100,7 +100,7 @@ void TransactionIsolationManager::trackWrite(const std::string &table)
     modifiedTables.insert(table);
     operationCount++;
 
-    std::cout << "✏️  Write tracked: " << table
+    std::cout << "  Write tracked: " << table
               << " (op #" << operationCount << ")" << std::endl;
 }
 
@@ -121,7 +121,7 @@ std::vector<std::string> TransactionIsolationManager::getModifiedTables() const
 
 void TransactionIsolationManager::printStats() const
 {
-    std::cout << "\n📊 Transaction Isolation Statistics:" << std::endl;
+    std::cout << "\n Transaction Isolation Statistics:" << std::endl;
     std::cout << "  Active Transaction: " << (inTransaction ? "YES" : "NO") << std::endl;
     std::cout << "  Operations: " << operationCount << std::endl;
     std::cout << "  Tables Read: " << readTables.size() << std::endl;

@@ -32,7 +32,7 @@ int main()
     std::string row = storage.findByIndex("products", "id", "2");
     if (!row.empty())
     {
-        std::cout << "✅ Product with id=2 found at row: " << row << std::endl;
+        std::cout << " Product with id=2 found at row: " << row << std::endl;
     }
     else
     {
@@ -45,7 +45,7 @@ int main()
     row = storage.findByIndex("products", "name", "Laptop");
     if (!row.empty())
     {
-        std::cout << "✅ Product 'Laptop' found at row: " << row << std::endl;
+        std::cout << " Product 'Laptop' found at row: " << row << std::endl;
     }
     else
     {
@@ -58,7 +58,7 @@ int main()
     row = storage.findByIndex("products", "price", "75.00");
     if (!row.empty())
     {
-        std::cout << "✅ Product with price=75.00 found at row: " << row << std::endl;
+        std::cout << " Product with price=75.00 found at row: " << row << std::endl;
     }
     else
     {
@@ -71,7 +71,7 @@ int main()
     row = storage.findByIndex("products", "id", "999");
     if (row.empty())
     {
-        std::cout << "✅ Correctly returned empty string for id=999" << std::endl;
+        std::cout << " Correctly returned empty string for id=999" << std::endl;
     }
     else
     {
@@ -84,7 +84,7 @@ int main()
     row = storage.findByIndex("nonexistent", "id", "1");
     if (row.empty())
     {
-        std::cout << "✅ Correctly returned empty string for non-existent table" << std::endl;
+        std::cout << " Correctly returned empty string for non-existent table" << std::endl;
     }
     else
     {

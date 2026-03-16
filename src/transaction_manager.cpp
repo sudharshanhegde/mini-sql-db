@@ -139,7 +139,7 @@ void TransactionManager::begin()
 {
     if (active)
     {
-        std::cerr << "⚠️  Transaction already active. Commit or rollback first." << std::endl;
+        std::cerr << "  Transaction already active. Commit or rollback first." << std::endl;
         return;
     }
 
@@ -173,7 +173,7 @@ void TransactionManager::copyFilesToTemp()
         }
         else
         {
-            std::cerr << "⚠️  Warning: Failed to backup file: " << filename << std::endl;
+            std::cerr << "  Warning: Failed to backup file: " << filename << std::endl;
         }
     }
 
@@ -223,7 +223,7 @@ void TransactionManager::commit()
 {
     if (!active)
     {
-        std::cerr << "⚠️  No active transaction to commit." << std::endl;
+        std::cerr << "  No active transaction to commit." << std::endl;
         return;
     }
 
@@ -231,14 +231,14 @@ void TransactionManager::commit()
     deleteTempFiles();
 
     active = false;
-    std::cout << "✅ Transaction committed successfully." << std::endl;
+    std::cout << " Transaction committed successfully." << std::endl;
 }
 
 void TransactionManager::rollback()
 {
     if (!active)
     {
-        std::cerr << "⚠️  No active transaction to rollback." << std::endl;
+        std::cerr << "  No active transaction to rollback." << std::endl;
         return;
     }
 
@@ -249,7 +249,7 @@ void TransactionManager::rollback()
     deleteTempFiles();
 
     active = false;
-    std::cout << "↩️  Transaction rolled back. All changes reverted." << std::endl;
+    std::cout << "  Transaction rolled back. All changes reverted." << std::endl;
 }
 
 void TransactionManager::restoreFilesFromTemp()
@@ -311,7 +311,7 @@ void TransactionManager::restoreFilesFromTemp()
         }
         else
         {
-            std::cerr << "⚠️  Warning: Failed to restore file: " << filename << std::endl;
+            std::cerr << "  Warning: Failed to restore file: " << filename << std::endl;
         }
     }
 

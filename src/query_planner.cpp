@@ -12,18 +12,18 @@ std::string QueryPlanner::planExecution(const std::string &table, const std::str
     if (column.empty())
     {
         // Invalid condition, default to full scan
-        std::cout << "🧠 QueryPlanner: Invalid condition — using FULLSCAN" << std::endl;
+        std::cout << "   QueryPlanner: Invalid condition — using FULLSCAN" << std::endl;
         return "FULLSCAN";
     }
 
     // Check if index exists for this column
     if (indexExists(table, column))
     {
-        std::cout << "🧠 QueryPlanner: Using INDEX plan on column '" << column << "'" << std::endl;
+        std::cout << "   QueryPlanner: Using INDEX plan on column '" << column << "'" << std::endl;
         return "INDEX";
     }
 
-    std::cout << "🧠 QueryPlanner: No index found on '" << column << "' — using FULLSCAN" << std::endl;
+    std::cout << "   QueryPlanner: No index found on '" << column << "' — using FULLSCAN" << std::endl;
     return "FULLSCAN";
 }
 
@@ -49,7 +49,7 @@ QueryPlanner::QueryEstimate QueryPlanner::estimate(const std::string &table, con
         est.estimatedRows = 1;   // Assume index returns 1 row (best case)
         est.estimatedCost = 1.0; // Very low cost
 
-        std::cout << "🧠 QueryPlanner: Estimate - INDEX on '" << est.columnName
+        std::cout << "   QueryPlanner: Estimate - INDEX on '" << est.columnName
                   << "' (cost: " << est.estimatedCost << ")" << std::endl;
     }
     else
@@ -58,7 +58,7 @@ QueryPlanner::QueryEstimate QueryPlanner::estimate(const std::string &table, con
         est.estimatedRows = est.totalTableRows;                      // Must scan all rows
         est.estimatedCost = static_cast<double>(est.totalTableRows); // Cost proportional to rows
 
-        std::cout << "🧠 QueryPlanner: Estimate - FULLSCAN on '" << est.columnName
+        std::cout << "   QueryPlanner: Estimate - FULLSCAN on '" << est.columnName
                   << "' (" << est.totalTableRows << " rows, cost: " << est.estimatedCost << ")" << std::endl;
     }
 

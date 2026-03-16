@@ -86,7 +86,7 @@ SQLCommand Parser::parse(const std::string &input)
     if (word.empty())
     {
         cmd.type = "INVALID";
-        std::cerr << "❌ Error: Empty command." << std::endl;
+        std::cerr << "Error: Empty command." << std::endl;
         return cmd;
     }
 
@@ -104,13 +104,13 @@ SQLCommand Parser::parse(const std::string &input)
         iss >> word; // expect TABLE
         if (toUpper(word) != "TABLE")
         {
-            std::cerr << "❌ Syntax error: expected 'TABLE' after CREATE." << std::endl;
+            std::cerr << "Syntax error: expected 'TABLE' after CREATE." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
         if (!(iss >> cmd.tableName))
         {
-            std::cerr << "❌ Missing table name." << std::endl;
+            std::cerr << "Missing table name." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
@@ -126,7 +126,7 @@ SQLCommand Parser::parse(const std::string &input)
         cmd.columns = parseParentheses(clean);
         if (cmd.columns.empty())
         {
-            std::cerr << "❌ Missing column definition in CREATE TABLE." << std::endl;
+            std::cerr << "Missing column definition in CREATE TABLE." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
@@ -136,13 +136,13 @@ SQLCommand Parser::parse(const std::string &input)
         iss >> word; // expect INTO
         if (toUpper(word) != "INTO")
         {
-            std::cerr << "❌ Syntax error: expected 'INTO' after INSERT." << std::endl;
+            std::cerr << "Syntax error: expected 'INTO' after INSERT." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
         if (!(iss >> cmd.tableName))
         {
-            std::cerr << "❌ Missing table name in INSERT." << std::endl;
+            std::cerr << "Missing table name in INSERT." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
@@ -152,7 +152,7 @@ SQLCommand Parser::parse(const std::string &input)
         std::string restUpper = toUpper(rest);
         if (restUpper.find("VALUES") == std::string::npos)
         {
-            std::cerr << "❌ Syntax error: expected 'VALUES' after table name." << std::endl;
+            std::cerr << "Syntax error: expected 'VALUES' after table name." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
@@ -160,7 +160,7 @@ SQLCommand Parser::parse(const std::string &input)
         cmd.values = parseParentheses(clean);
         if (cmd.values.empty())
         {
-            std::cerr << "❌ Missing VALUES section in INSERT." << std::endl;
+            std::cerr << "Missing VALUES section in INSERT." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
@@ -170,20 +170,20 @@ SQLCommand Parser::parse(const std::string &input)
         iss >> word; // expect *
         if (word != "*")
         {
-            std::cerr << "❌ Only SELECT * is supported." << std::endl;
+            std::cerr << "Only SELECT * is supported." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
         iss >> word; // expect FROM
         if (toUpper(word) != "FROM")
         {
-            std::cerr << "❌ Syntax error: expected 'FROM' after SELECT *." << std::endl;
+            std::cerr << "Syntax error: expected 'FROM' after SELECT *." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
         if (!(iss >> cmd.tableName))
         {
-            std::cerr << "❌ Missing table name in SELECT." << std::endl;
+            std::cerr << "Missing table name in SELECT." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
@@ -206,7 +206,7 @@ SQLCommand Parser::parse(const std::string &input)
 
                 if (cmd.condition.empty())
                 {
-                    std::cerr << "❌ Missing condition after WHERE." << std::endl;
+                    std::cerr << "Missing condition after WHERE." << std::endl;
                     cmd.type = "INVALID";
                     return cmd;
                 }
@@ -214,7 +214,7 @@ SQLCommand Parser::parse(const std::string &input)
             else
             {
                 // Extra text after table name but not WHERE clause
-                std::cerr << "❌ Unexpected text after table name: '" << rest << "'" << std::endl;
+                std::cerr << "Unexpected text after table name: '" << rest << "'" << std::endl;
                 cmd.type = "INVALID";
                 return cmd;
             }
@@ -226,13 +226,13 @@ SQLCommand Parser::parse(const std::string &input)
         iss >> word; // expect FROM
         if (toUpper(word) != "FROM")
         {
-            std::cerr << "❌ Syntax error: expected 'FROM' after DELETE." << std::endl;
+            std::cerr << "Syntax error: expected 'FROM' after DELETE." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
         if (!(iss >> cmd.tableName))
         {
-            std::cerr << "❌ Missing table name in DELETE." << std::endl;
+            std::cerr << "Missing table name in DELETE." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
@@ -255,7 +255,7 @@ SQLCommand Parser::parse(const std::string &input)
 
                 if (cmd.condition.empty())
                 {
-                    std::cerr << "❌ Missing condition after WHERE." << std::endl;
+                    std::cerr << "Missing condition after WHERE." << std::endl;
                     cmd.type = "INVALID";
                     return cmd;
                 }
@@ -263,7 +263,7 @@ SQLCommand Parser::parse(const std::string &input)
             else
             {
                 // Extra text after table name but not WHERE clause
-                std::cerr << "❌ Unexpected text after table name: '" << rest << "'" << std::endl;
+                std::cerr << "Unexpected text after table name: '" << rest << "'" << std::endl;
                 cmd.type = "INVALID";
                 return cmd;
             }
@@ -274,7 +274,7 @@ SQLCommand Parser::parse(const std::string &input)
     {
         if (!(iss >> cmd.tableName))
         {
-            std::cerr << "❌ Missing table name in UPDATE." << std::endl;
+            std::cerr << "Missing table name in UPDATE." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
@@ -282,7 +282,7 @@ SQLCommand Parser::parse(const std::string &input)
         iss >> word; // expect SET
         if (toUpper(word) != "SET")
         {
-            std::cerr << "❌ Syntax error: expected 'SET' after UPDATE table_name." << std::endl;
+            std::cerr << "Syntax error: expected 'SET' after UPDATE table_name." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
@@ -294,7 +294,7 @@ SQLCommand Parser::parse(const std::string &input)
 
         if (rest.empty())
         {
-            std::cerr << "❌ Missing SET clause in UPDATE." << std::endl;
+            std::cerr << "Missing SET clause in UPDATE." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
@@ -312,7 +312,7 @@ SQLCommand Parser::parse(const std::string &input)
 
             if (cmd.condition.empty())
             {
-                std::cerr << "❌ Missing condition after WHERE." << std::endl;
+                std::cerr << "Missing condition after WHERE." << std::endl;
                 cmd.type = "INVALID";
                 return cmd;
             }
@@ -328,7 +328,7 @@ SQLCommand Parser::parse(const std::string &input)
         size_t eqPos = setClause.find('=');
         if (eqPos == std::string::npos)
         {
-            std::cerr << "❌ Invalid SET clause: expected format 'column = value'." << std::endl;
+            std::cerr << " Invalid SET clause: expected format 'column = value'." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
@@ -341,7 +341,7 @@ SQLCommand Parser::parse(const std::string &input)
 
         if (column.empty() || value.empty())
         {
-            std::cerr << "❌ Invalid SET clause: column or value is empty." << std::endl;
+            std::cerr << " Invalid SET clause: column or value is empty." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
@@ -355,7 +355,7 @@ SQLCommand Parser::parse(const std::string &input)
         iss >> word; // expect INDEX
         if (toUpper(word) != "INDEX")
         {
-            std::cerr << "❌ Syntax error: expected 'INDEX' after BUILD." << std::endl;
+            std::cerr << "  Syntax error: expected 'INDEX' after BUILD." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
@@ -363,14 +363,14 @@ SQLCommand Parser::parse(const std::string &input)
         iss >> word; // expect ON
         if (toUpper(word) != "ON")
         {
-            std::cerr << "❌ Syntax error: expected 'ON' after BUILD INDEX." << std::endl;
+            std::cerr << "  Syntax error: expected 'ON' after BUILD INDEX." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
 
         if (!(iss >> cmd.tableName))
         {
-            std::cerr << "❌ Missing table name in BUILD INDEX." << std::endl;
+            std::cerr << "  Missing table name in BUILD INDEX." << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
@@ -382,7 +382,7 @@ SQLCommand Parser::parse(const std::string &input)
 
         if (columns.empty())
         {
-            std::cerr << "❌ Missing column name in BUILD INDEX. Use format: BUILD INDEX ON table (column)" << std::endl;
+            std::cerr << "  Missing column name in BUILD INDEX. Use format: BUILD INDEX ON table (column)" << std::endl;
             cmd.type = "INVALID";
             return cmd;
         }
@@ -392,7 +392,7 @@ SQLCommand Parser::parse(const std::string &input)
     else
     {
         cmd.type = "INVALID";
-        std::cerr << "❌ Unknown command: " << word << std::endl;
+        std::cerr << "  Unknown command: " << word << std::endl;
     }
 
     return cmd;

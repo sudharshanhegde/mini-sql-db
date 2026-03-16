@@ -48,7 +48,7 @@ void Logger::logCommand(const std::string &cmd)
     }
     else
     {
-        std::cerr << "⚠️  Warning: Could not write to log file." << std::endl;
+        std::cerr << " Warning: Could not write to log file." << std::endl;
     }
 }
 

@@ -23,7 +23,7 @@ bool LockManager::sharedLock(const std::string &table)
     // Check if current thread owns exclusive lock (upgrade not supported)
     if (locks[table].exclusive && locks[table].exclusiveOwner == threadId)
     {
-        std::cout << "⚠️  Thread already holds exclusive lock on '" << table << "' (cannot downgrade)" << std::endl;
+        std::cout << "  Thread already holds exclusive lock on '" << table << "' (cannot downgrade)" << std::endl;
         return true; // Allow, since we already have stronger lock
     }
 
@@ -129,7 +129,7 @@ void LockManager::unlockAll()
     if (releasedShared > 0 || releasedExclusive > 0)
     {
         cv.notify_all();
-        std::cout << "✅ Released " << releasedShared << " shared, "
+        std::cout << " Released " << releasedShared << " shared, "
                   << releasedExclusive << " exclusive locks" << std::endl;
     }
 }
@@ -170,7 +170,7 @@ bool LockManager::hasExclusiveLock(const std::string &table) const
 void LockManager::printStats() const
 {
     std::unique_lock<std::mutex> lk(globalMutex);
-    std::cout << "\n📊 Lock Manager Statistics:" << std::endl;
+    std::cout << "\n Lock Manager Statistics:" << std::endl;
     std::cout << "  Total Shared Locks: " << totalSharedLocks << std::endl;
     std::cout << "  Total Exclusive Locks: " << totalExclusiveLocks << std::endl;
     std::cout << "  Lock Waits: " << lockWaits << std::endl;

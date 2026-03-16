@@ -13,8 +13,8 @@ int main()
     cout << endl;
 
     cout << "======================================" << endl;
-    cout << " Welcome to mini-sql-db v0.7.1 🚀" << endl;
-    cout << " Now with TRANSACTION SUPPORT! 🔄" << endl;
+    cout << " Welcome to mini-sql-db" << endl;
+    cout << " Now with TRANSACTION SUPPORT! " << endl;
     cout << " Type your SQL commands below." << endl;
     cout << " Type 'exit' to quit." << endl;
     cout << " Type 'SHOW CONFIG' to view settings." << endl;

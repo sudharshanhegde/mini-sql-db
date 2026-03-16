@@ -58,7 +58,7 @@ void testCommit()
     std::cout << "\n5. Verifying committed changes..." << std::endl;
     printTableContents("test_commit");
 
-    std::cout << "\n✅ Test Passed: Changes were committed successfully" << std::endl;
+    std::cout << "\n Test Passed: Changes were committed successfully" << std::endl;
 }
 
 void testRollback()
@@ -95,7 +95,7 @@ void testRollback()
     std::cout << "\n5. Verifying rollback (should show original state)..." << std::endl;
     printTableContents("test_rollback");
 
-    std::cout << "\n✅ Test Passed: Changes were rolled back successfully" << std::endl;
+    std::cout << "\n Test Passed: Changes were rolled back successfully" << std::endl;
 }
 
 void testNestedTransaction()
@@ -115,7 +115,7 @@ void testNestedTransaction()
     std::cout << "\n3. Committing first transaction..." << std::endl;
     txn.commit();
 
-    std::cout << "\n✅ Test Passed: Nested transactions prevented" << std::endl;
+    std::cout << "\n Test Passed: Nested transactions prevented" << std::endl;
 }
 
 void testCommitWithoutBegin()
@@ -129,7 +129,7 @@ void testCommitWithoutBegin()
     std::cout << "\n1. Attempting commit without begin..." << std::endl;
     txn.commit(); // Should display warning
 
-    std::cout << "\n✅ Test Passed: Commit without begin handled correctly" << std::endl;
+    std::cout << "\n Test Passed: Commit without begin handled correctly" << std::endl;
 }
 
 void testRollbackWithoutBegin()
@@ -143,7 +143,7 @@ void testRollbackWithoutBegin()
     std::cout << "\n1. Attempting rollback without begin..." << std::endl;
     txn.rollback(); // Should display warning
 
-    std::cout << "\n✅ Test Passed: Rollback without begin handled correctly" << std::endl;
+    std::cout << "\n Test Passed: Rollback without begin handled correctly" << std::endl;
 }
 
 void testIsActive()
@@ -165,7 +165,7 @@ void testIsActive()
     txn.commit();
     std::cout << "   Active: " << (txn.isActive() ? "Yes" : "No") << std::endl;
 
-    std::cout << "\n✅ Test Passed: Transaction status tracked correctly" << std::endl;
+    std::cout << "\n Test Passed: Transaction status tracked correctly" << std::endl;
 }
 
 void testIndexPreservation()
@@ -201,7 +201,7 @@ void testIndexPreservation()
     std::ifstream idx("data/test_index.dept.idx");
     if (idx.is_open())
     {
-        std::cout << "   ✅ Index file exists after commit" << std::endl;
+        std::cout << "    Index file exists after commit" << std::endl;
         idx.close();
     }
     else
@@ -209,7 +209,7 @@ void testIndexPreservation()
         std::cout << "   ❌ Index file missing after commit" << std::endl;
     }
 
-    std::cout << "\n✅ Test Passed: Index preserved after commit" << std::endl;
+    std::cout << "\n Test Passed: Index preserved after commit" << std::endl;
 }
 
 void testIndexRollback()
@@ -243,7 +243,7 @@ void testIndexRollback()
     std::ifstream idx("data/test_idx_rollback.category.idx");
     if (!idx.is_open())
     {
-        std::cout << "   ✅ Index file correctly removed after rollback" << std::endl;
+        std::cout << "    Index file correctly removed after rollback" << std::endl;
     }
     else
     {
@@ -251,7 +251,7 @@ void testIndexRollback()
         idx.close();
     }
 
-    std::cout << "\n✅ Test Passed: Index removed after rollback" << std::endl;
+    std::cout << "\n Test Passed: Index removed after rollback" << std::endl;
 }
 
 int main()

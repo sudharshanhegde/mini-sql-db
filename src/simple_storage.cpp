@@ -39,7 +39,7 @@ void Storage::createTable(const std::string &name, const std::vector<std::string
     std::ofstream file("data/" + name + ".tbl");
     if (!file.is_open())
     {
-        std::cerr << "❌ Error: Could not create table file '" << name << ".tbl'." << std::endl;
+        std::cerr << "   Error: Could not create table file '" << name << ".tbl'." << std::endl;
         return;
     }
     for (size_t i = 0; i < columns.size(); ++i)
@@ -50,7 +50,7 @@ void Storage::createTable(const std::string &name, const std::vector<std::string
     }
     file << std::endl;
     file.close();
-    std::cout << "✅ Table '" << name << "' created successfully." << std::endl;
+    std::cout << "   Table '" << name << "' created successfully." << std::endl;
 }
 
 void Storage::insertRow(const std::string &table, const std::vector<std::string> &values)
@@ -59,7 +59,7 @@ void Storage::insertRow(const std::string &table, const std::vector<std::string>
     std::ofstream file("data/" + table + ".tbl", std::ios::app);
     if (!file.is_open())
     {
-        std::cerr << "❌ Error: Table '" << table << "' not found." << std::endl;
+        std::cerr << "   Error: Table '" << table << "' not found." << std::endl;
         return;
     }
     for (size_t i = 0; i < values.size(); ++i)
@@ -70,7 +70,7 @@ void Storage::insertRow(const std::string &table, const std::vector<std::string>
     }
     file << std::endl;
     file.close();
-    std::cout << "✅ Row inserted into '" << table << "'." << std::endl;
+    std::cout << "   Row inserted into '" << table << "'." << std::endl;
 }
 
 std::vector<std::string> Storage::selectAll(const std::string &table)
@@ -80,7 +80,7 @@ std::vector<std::string> Storage::selectAll(const std::string &table)
     std::ifstream file("data/" + table + ".tbl");
     if (!file.is_open())
     {
-        std::cerr << "❌ Error: Could not open table '" << table << "'." << std::endl;
+        std::cerr << "   Error: Could not open table '" << table << "'." << std::endl;
         return rows;
     }
     std::string line;
@@ -98,7 +98,7 @@ std::vector<std::string> Storage::selectWhere(const std::string &table, const st
     std::ifstream file("data/" + table + ".tbl");
     if (!file.is_open())
     {
-        std::cerr << "❌ Error: Could not open table '" << table << "'." << std::endl;
+        std::cerr << "   Error: Could not open table '" << table << "'." << std::endl;
         return result;
     }
 
@@ -167,7 +167,7 @@ std::vector<std::string> Storage::selectWhere(const std::string &table, const st
     }
     else
     {
-        std::cerr << "❌ Error: Invalid condition format. Expected 'column operator value'." << std::endl;
+        std::cerr << "   Error: Invalid condition format. Expected 'column operator value'." << std::endl;
         return result;
     }
 
@@ -241,7 +241,7 @@ std::vector<std::string> Storage::selectWhere(const std::string &table, const st
 
     if (condIdx == -1)
     {
-        std::cerr << "❌ Error: Column '" << condCol << "' not found in table '" << table << "'." << std::endl;
+        std::cerr << "   Error: Column '" << condCol << "' not found in table '" << table << "'." << std::endl;
         file.close();
         return result;
     }
@@ -344,7 +344,7 @@ int Storage::deleteWhere(const std::string &table, const std::string &condition)
     size_t eqPos = condition.find('=');
     if (eqPos == std::string::npos)
     {
-        std::cerr << "❌ Invalid WHERE condition in DELETE." << std::endl;
+        std::cerr << "   Invalid WHERE condition in DELETE." << std::endl;
         return -1;
     }
 
@@ -394,7 +394,7 @@ int Storage::deleteWhere(const std::string &table, const std::string &condition)
 
     if (columnIndex == -1)
     {
-        std::cerr << "❌ Column '" << column << "' not found in table." << std::endl;
+        std::cerr << "   Column '" << column << "' not found in table." << std::endl;
         return -1;
     }
 
@@ -425,7 +425,7 @@ int Storage::deleteWhere(const std::string &table, const std::string &condition)
     std::ofstream file("data/" + table + ".tbl");
     if (!file.is_open())
     {
-        std::cerr << "❌ Error: Could not write to table '" << table << "'." << std::endl;
+        std::cerr << "   Error: Could not write to table '" << table << "'." << std::endl;
         return -1;
     }
     for (const auto &row : remainingRows)
@@ -485,7 +485,7 @@ int Storage::updateWhere(const std::string &table, const std::string &column, co
 
     if (setColumnIndex == -1)
     {
-        std::cerr << "❌ Column '" << column << "' not found in table." << std::endl;
+        std::cerr << "   Column '" << column << "' not found in table." << std::endl;
         return -1;
     }
 
@@ -497,7 +497,7 @@ int Storage::updateWhere(const std::string &table, const std::string &column, co
         size_t eqPos = condition.find('=');
         if (eqPos == std::string::npos)
         {
-            std::cerr << "❌ Invalid WHERE condition in UPDATE." << std::endl;
+            std::cerr << "   Invalid WHERE condition in UPDATE." << std::endl;
             return -1;
         }
 
@@ -521,7 +521,7 @@ int Storage::updateWhere(const std::string &table, const std::string &column, co
 
         if (whereColumnIndex == -1)
         {
-            std::cerr << "❌ WHERE column '" << whereColumn << "' not found in table." << std::endl;
+            std::cerr << "   WHERE column '" << whereColumn << "' not found in table." << std::endl;
             return -1;
         }
     }
@@ -575,7 +575,7 @@ int Storage::updateWhere(const std::string &table, const std::string &column, co
     std::ofstream file("data/" + table + ".tbl");
     if (!file.is_open())
     {
-        std::cerr << "❌ Error: Could not write to table '" << table << "'." << std::endl;
+        std::cerr << "   Error: Could not write to table '" << table << "'." << std::endl;
         return -1;
     }
     for (const auto &row : updatedRows)
@@ -592,7 +592,7 @@ void Storage::buildIndex(const std::string &table, const std::string &column)
     std::ifstream in("data/" + table + ".tbl");
     if (!in.is_open())
     {
-        std::cerr << "❌ Cannot open table for indexing: " << table << std::endl;
+        std::cerr << "   Cannot open table for indexing: " << table << std::endl;
         return;
     }
 
@@ -636,14 +636,14 @@ void Storage::buildIndex(const std::string &table, const std::string &column)
     }
     if (colIndex == -1)
     {
-        std::cerr << "❌ Column not found for indexing: " << column << std::endl;
+        std::cerr << "   Column not found for indexing: " << column << std::endl;
         return;
     }
 
     std::ofstream idx("data/" + table + "." + column + ".idx");
     if (!idx.is_open())
     {
-        std::cerr << "❌ Failed to create index file." << std::endl;
+        std::cerr << "   Failed to create index file." << std::endl;
         return;
     }
 
@@ -670,7 +670,7 @@ void Storage::buildIndex(const std::string &table, const std::string &column)
         lineNum++;
     }
 
-    std::cout << "📘 Index built for " << table << "." << column << std::endl;
+    std::cout << "   Index built for " << table << "." << column << std::endl;
     in.close();
     idx.close();
 }

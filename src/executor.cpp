@@ -51,7 +51,7 @@ void Executor::execute(const SQLCommand &cmd)
         if (cmd.columns.empty())
         {
             logger.logResult("CREATE failed - no columns specified");
-            std::cout << "⚠️  No columns specified for table creation." << std::endl;
+            std::cout << "No columns specified for table creation." << std::endl;
             return;
         }
 
@@ -66,7 +66,7 @@ void Executor::execute(const SQLCommand &cmd)
         if (cmd.values.empty())
         {
             logger.logResult("INSERT failed - no values provided");
-            std::cout << "⚠️  No values provided for INSERT." << std::endl;
+            std::cout << "No values provided for INSERT." << std::endl;
             return;
         }
 
@@ -109,7 +109,7 @@ void Executor::execute(const SQLCommand &cmd)
         if (rows.empty())
         {
             logger.logResult("SELECT returned 0 rows from '" + cmd.tableName + "'");
-            std::cout << "⚠️  Table is empty or does not exist." << std::endl;
+            std::cout << "Table is empty or does not exist." << std::endl;
             return;
         }
 
@@ -129,17 +129,17 @@ void Executor::execute(const SQLCommand &cmd)
         // Display execution plan and timing to console
         if (!cmd.condition.empty())
         {
-            std::cout << "⚙️  Execution Plan: " << planType << " | Time: " << duration << " µs" << std::endl;
+            std::cout << "Execution Plan: " << planType << " | Time: " << duration << " µs" << std::endl;
         }
         else
         {
-            std::cout << "⚙️  Execution Time: " << duration << " µs" << std::endl;
+            std::cout << "Execution Time: " << duration << " µs" << std::endl;
         }
 
         // Display results
         if (rows.size() == 1)
         {
-            std::cout << "⚠️  No rows match the WHERE condition." << std::endl;
+            std::cout << "No rows match the WHERE condition." << std::endl;
             return;
         }
 
@@ -166,7 +166,7 @@ void Executor::execute(const SQLCommand &cmd)
         else
         {
             logger.logError("DELETE failed on table '" + cmd.tableName + "'");
-            std::cout << "⚠️  Table not found or invalid condition." << std::endl;
+            std::cout << "Table not found or invalid condition." << std::endl;
         }
     }
     else if (cmd.type == "UPDATE")
@@ -174,7 +174,7 @@ void Executor::execute(const SQLCommand &cmd)
         if (cmd.columns.empty() || cmd.values.empty())
         {
             logger.logError("UPDATE failed - missing SET clause");
-            std::cout << "⚠️  Missing SET clause in UPDATE." << std::endl;
+            std::cout << " Missing SET clause in UPDATE." << std::endl;
             return;
         }
 
@@ -184,13 +184,13 @@ void Executor::execute(const SQLCommand &cmd)
         int updated = storage.updateWhere(cmd.tableName, cmd.columns[0], cmd.values[0], cmd.condition);
         if (updated >= 0)
         {
-            std::cout << "🔄 Updated " << updated << " rows in '" << cmd.tableName << "'." << std::endl;
+            std::cout << "Updated " << updated << " rows in '" << cmd.tableName << "'." << std::endl;
             logger.logResult("Updated " + std::to_string(updated) + " rows in '" + cmd.tableName + "'");
         }
         else
         {
             logger.logError("UPDATE failed on table '" + cmd.tableName + "'");
-            std::cout << "⚠️  Table not found or invalid condition." << std::endl;
+            std::cout << "Table not found or invalid condition." << std::endl;
         }
     }
     else if (cmd.type == "BUILD")
@@ -199,7 +199,7 @@ void Executor::execute(const SQLCommand &cmd)
         if (cmd.columns.empty())
         {
             logger.logError("BUILD INDEX failed - no column specified");
-            std::cout << "⚠️  No column specified for BUILD INDEX." << std::endl;
+            std::cout << "No column specified for BUILD INDEX." << std::endl;
             return;
         }
 
@@ -209,12 +209,12 @@ void Executor::execute(const SQLCommand &cmd)
         std::string columnName = cmd.columns[0];
         storage.buildIndex(cmd.tableName, columnName);
 
-        std::cout << "🔍 Index built successfully on '" << cmd.tableName << "." << columnName << "'" << std::endl;
+        std::cout << "Index built successfully on '" << cmd.tableName << "." << columnName << "'" << std::endl;
         logger.logResult("Index built on '" + cmd.tableName + "." + columnName + "'");
     }
     else
     {
         logger.logError("Unsupported command type: " + cmd.type);
-        std::cout << "❌ Unsupported command type: " << cmd.type << std::endl;
+        std::cout << "Unsupported command type: " << cmd.type << std::endl;
     }
 }

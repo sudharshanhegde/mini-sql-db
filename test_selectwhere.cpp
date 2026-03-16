@@ -143,7 +143,7 @@ int main()
     {
         storage.insertRow("large_test", {std::to_string(i), "value" + std::to_string(i)});
     }
-    std::cout << "✅ Created table with 1000 rows\n"
+    std::cout << " Created table with 1000 rows\n"
               << std::endl;
 
     // Test 15: Query without index (timing)
@@ -191,7 +191,7 @@ int main()
     }
     auto end3 = std::chrono::high_resolution_clock::now();
     auto duration3 = std::chrono::duration_cast<std::chrono::milliseconds>(end3 - start3).count();
-    std::cout << "  ✅ Completed 100 queries in " << duration3 << " milliseconds" << std::endl;
+    std::cout << "   Completed 100 queries in " << duration3 << " milliseconds" << std::endl;
     std::cout << "  Average: " << (duration3 / 100.0) << " ms per query" << std::endl;
     std::cout << std::endl;
 
@@ -199,7 +199,7 @@ int main()
     // Summary
     // ========================================
     std::cout << "=== Test Summary ===" << std::endl;
-    std::cout << "✅ All tests completed successfully!" << std::endl;
+    std::cout << " All tests completed successfully!" << std::endl;
     std::cout << "\nKey Findings:" << std::endl;
     std::cout << "  • selectWhere() works with and without indexes" << std::endl;
     std::cout << "  • Automatic index detection and usage" << std::endl;
